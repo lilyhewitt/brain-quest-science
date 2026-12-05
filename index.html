@@ -120,7 +120,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </div>
 </div>
 <div id="sheet"><div id="panel"><h3>选一个主题<button id="closeSheet">关闭 ✕</button></h3><div class="lv">P3 三年级</div><div class="grid" id="g3"></div><div class="lv">P4 四年级</div><div class="grid" id="g4"></div></div></div>
-<div id="saveSheet" class="sheet2"><div class="panel2"><h3>家庭存档<span style="font-size:12px;color:#9a988f;font-weight:400;margin-left:8px">版本 v12</span><button id="closeSave">关闭 ✕</button></h3><div id="syncBox"></div></div></div>
+<div id="saveSheet" class="sheet2"><div class="panel2"><h3>家庭存档<span style="font-size:12px;color:#9a988f;font-weight:400;margin-left:8px">版本 v13</span><button id="closeSave">关闭 ✕</button></h3><div id="syncBox"></div></div></div>
 <div id="repSheet" class="sheet2"><div class="panel2"><h3>反馈这张卡 <span id="repId" style="font-size:13px;color:#9a988f;font-weight:400"></span><button id="closeRep">关闭 ✕</button></h3><div id="repBody"></div></div></div>
 <div id="toast"></div>
 <div id="rot"><img src="icon-192.png" alt=""><div>头脑测试科学篇</div><div style="font-size:16px;font-weight:500">请把手机横过来 ↻</div></div>
@@ -183,7 +183,7 @@ const Sync=(function(){
       `<div class="r"><input id="syncIn" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="比如 K7QM-3XPA" aria-label="存档码"><button data-s="go">连上</button></div><div class="m" id="syncMsg">${msgT}</div>`}
     el.innerHTML=h+report()+repList()+`<div class="m" style="color:#888">反馈会另外发到管理员收件箱,只有管理员能看。</div>`;const cp=document.getElementById("repCopy");if(cp)cp.onclick=()=>{const t=repText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent="已复制 ✓"}).catch(()=>{window.prompt("复制下面的文字:",t)})}}
   function repList(){const a=repItems();if(!a.length)return `<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>卡片反馈</b>:还没有。</div>`;
-    return `<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>这台手机提交的反馈(${a.length} 张)</b> <button id="repCopy" style="margin-left:6px;border:1.5px solid #D9D6CC;background:#fff;border-radius:999px;padding:3px 10px;font-weight:700">复制全部</button><div class="rlist">${a.map(x=>`<div><b>${esc(x.id)}</b> ${esc(x.unit)} · ${esc(x.why)}${x.note?" · "+esc(x.note):""}<br><span style="color:#888">${esc(x.q)}</span></div>`).join("")}</div></div>`}
+    return `<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>这台手机提交的反馈(${a.length} 张)</b> <button id="repCopy" style="margin-left:6px;border:1.5px solid #D9D6CC;background:#fff;color:#2C2C2A;-webkit-text-fill-color:#2C2C2A;height:auto;border-radius:999px;padding:3px 12px;font-size:13px;line-height:1.4;font-weight:700;min-height:0;width:auto;display:inline-block;vertical-align:middle">复制全部</button><div class="rlist">${a.map(x=>`<div><b>${esc(x.id)}</b> ${esc(x.unit)} · ${esc(x.why)}${x.note?" · "+esc(x.note):""}<br><span style="color:#888">${esc(x.q)}</span></div>`).join("")}</div></div>`}
   function report(){const sum=d=>{let a=[0,0,0];for(const v in st.g[d]||{})(st.g[d][v]||[]).forEach((x,i)=>a[i]+=+x||0);return a};
     const t=sum(today());let w=[0,0,0];for(let i=0;i<7;i++){const s=sum(today(Date.now()-i*DAY));w=w.map((x,j)=>x+s[j])}
     let solid=0,due=0;U.forEach(u=>u.cards.forEach(c=>{const e=st.k[c.id];if(e&&e[0]===1){if((e[3]|0)>=2)solid++;if(isDue(c.id))due++}}));
