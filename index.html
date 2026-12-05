@@ -119,8 +119,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <button class="big" id="againBtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg>再看看</button>
   </div>
 </div>
-<div id="sheet"><div id="panel"><h3>选一个主题<button id="closeSheet">关闭 ✕</button></h3><div class="lv">P3 三年级</div><div class="grid" id="g3"></div><div class="lv">P4 四年级</div><div class="grid" id="g4"></div></div></div>
-<div id="saveSheet" class="sheet2"><div class="panel2"><h3>家庭存档<span style="font-size:12px;color:#9a988f;font-weight:400;margin-left:8px">版本 v15</span><button id="closeSave">关闭 ✕</button></h3><div id="syncBox"></div></div></div>
+<div id="sheet"><div id="panel"><h3>选一个主题<button id="closeSheet">关闭 ✕</button></h3><div class="lv">P3 三年级</div><div class="grid" id="g3"></div><div class="lv">P4 四年级</div><div class="grid" id="g4"></div><div class="lv">P5 五年级</div><div class="grid" id="g5"></div><div class="lv">P6 六年级</div><div class="grid" id="g6"></div></div></div>
+<div id="saveSheet" class="sheet2"><div class="panel2"><h3>家庭存档<span style="font-size:12px;color:#9a988f;font-weight:400;margin-left:8px">版本 v16</span><button id="closeSave">关闭 ✕</button></h3><div id="syncBox"></div></div></div>
 <div id="repSheet" class="sheet2"><div class="panel2"><h3>反馈这张卡 <span id="repId" style="font-size:13px;color:#9a988f;font-weight:400"></span><button id="closeRep">关闭 ✕</button></h3><div id="repBody"></div></div></div>
 <div id="toast"></div>
 <div id="rot"><img src="icon-192.png" alt=""><div>头脑测试科学篇</div><div style="font-size:16px;font-weight:500">请把手机横过来 ↻</div></div>
@@ -274,11 +274,11 @@ function inboxLoad(el){el.innerHTML="正在读取…";fetch(INBOX,{cache:"no-sto
   document.getElementById("inCopy").onclick=e=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{e.target.textContent="已复制 ✓"}).catch(()=>window.prompt("复制下面的文字:",txt))}})
   .catch(()=>{el.innerHTML="读取失败(要联网)。"})}
 function openSheet(){
-  ["g3","g4"].forEach(g=>$(g).innerHTML="");
+  ["g3","g4","g5","g6"].forEach(g=>$(g).innerHTML="");
   U.forEach((u,k)=>{const b=document.createElement("button");b.className="tile"+(k===st.u?" cur":"");b.style.background=u.color;const n=knownCount(k);
     b.innerHTML=`<span class="c">${u.code}</span><span class="n">${u.zh}</span><span class="p">会了 ${n}/${u.cards.length}</span>${n===u.cards.length?'<span class="s">★</span>':""}`;
     b.onclick=()=>{st.u=k;st.i=nextIdx(-1)<0?0:nextIdx(-1);closeSheet();render()};
-    $(u.code.startsWith("P3")?"g3":"g4").appendChild(b)});
+    $("g"+u.code.charAt(1)).appendChild(b)});
   $("sheet").classList.add("on");
 }
 function closeSheet(){$("sheet").classList.remove("on")}
