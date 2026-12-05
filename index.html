@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </div>
 </div>
 <div id="sheet"><div id="panel"><h3>选一个主题<button id="closeSheet">关闭 ✕</button></h3><div class="lv">P3 三年级</div><div class="grid" id="g3"></div><div class="lv">P4 四年级</div><div class="grid" id="g4"></div></div></div>
-<div id="saveSheet" class="sheet2"><div class="panel2"><h3>家庭存档<span style="font-size:12px;color:#9a988f;font-weight:400;margin-left:8px">版本 v10</span><button id="closeSave">关闭 ✕</button></h3><div id="syncBox"></div></div></div>
+<div id="saveSheet" class="sheet2"><div class="panel2"><h3>家庭存档<span style="font-size:12px;color:#9a988f;font-weight:400;margin-left:8px">版本 v11</span><button id="closeSave">关闭 ✕</button></h3><div id="syncBox"></div></div></div>
 <div id="repSheet" class="sheet2"><div class="panel2"><h3>反馈这张卡 <span id="repId" style="font-size:13px;color:#9a988f;font-weight:400"></span><button id="closeRep">关闭 ✕</button></h3><div id="repBody"></div></div></div>
 <div id="rot"><img src="icon-192.png" alt=""><div>头脑测试科学篇</div><div style="font-size:16px;font-weight:500">请把手机横过来 ↻</div></div>
 <script>
@@ -179,9 +179,9 @@ const Sync=(function(){
       `<div class="m">家里每台手机输同一个存档码,“会了”的卡就会一起更新。</div><div class="r"><button class="g" data-s="now">现在同步</button><button class="g" data-s="off">断开</button></div>`}
     else{h=`<div class="m">输入家长手册里的 8 位同步码,爸妈和小小的手机就用同一个存档。</div>`+
       `<div class="r"><input id="syncIn" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="比如 K7QM-3XPA" aria-label="存档码"><button data-s="go">连上</button></div><div class="m" id="syncMsg">${msgT}</div>`}
-    el.innerHTML=h+report()+`<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>卡片反馈(所有人的)</b><div id="inbox"></div></div>`;inboxLoad(document.getElementById("inbox"));const cp=document.getElementById("repCopy");if(cp)cp.onclick=()=>{const t=repText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent="已复制 ✓"}).catch(()=>{window.prompt("复制下面的文字:",t)})}}
+    el.innerHTML=h+report()+repList()+`<div class="m" style="color:#888">反馈会另外发到管理员收件箱,只有管理员能看。</div>`;const cp=document.getElementById("repCopy");if(cp)cp.onclick=()=>{const t=repText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent="已复制 ✓"}).catch(()=>{window.prompt("复制下面的文字:",t)})}}
   function repList(){const a=repItems();if(!a.length)return `<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>卡片反馈</b>:还没有。</div>`;
-    return `<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>卡片反馈(${a.length} 张)</b> <button id="repCopy" style="margin-left:6px;border:1.5px solid #D9D6CC;background:#fff;border-radius:999px;padding:3px 10px;font-weight:700">复制全部</button><div class="rlist">${a.map(x=>`<div><b>${esc(x.id)}</b> ${esc(x.unit)} · ${esc(x.why)}${x.note?" · "+esc(x.note):""}<br><span style="color:#888">${esc(x.q)}</span></div>`).join("")}</div></div>`}
+    return `<div class="m" style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc"><b>这台手机提交的反馈(${a.length} 张)</b> <button id="repCopy" style="margin-left:6px;border:1.5px solid #D9D6CC;background:#fff;border-radius:999px;padding:3px 10px;font-weight:700">复制全部</button><div class="rlist">${a.map(x=>`<div><b>${esc(x.id)}</b> ${esc(x.unit)} · ${esc(x.why)}${x.note?" · "+esc(x.note):""}<br><span style="color:#888">${esc(x.q)}</span></div>`).join("")}</div></div>`}
   function report(){const sum=d=>{let a=[0,0,0];for(const v in st.g[d]||{})(st.g[d][v]||[]).forEach((x,i)=>a[i]+=+x||0);return a};
     const t=sum(today());let w=[0,0,0];for(let i=0;i<7;i++){const s=sum(today(Date.now()-i*DAY));w=w.map((x,j)=>x+s[j])}
     let solid=0,due=0;U.forEach(u=>u.cards.forEach(c=>{const e=st.k[c.id];if(e&&e[0]===1){if((e[3]|0)>=2)solid++;if(isDue(c.id))due++}}));
@@ -260,7 +260,7 @@ function openRep(){const c=U[st.u].cards[st.i];if(!c)return;const r=st.r[c.id];c
   const d=document.getElementById("repDel");if(d)d.onclick=()=>{st.r[c.id]=["","",Date.now(),1,0];save();inboxSend();Sync.push();repPaint();$("repSheet").style.display="none"};
   $("repSheet").style.display="flex"}
 
-const INBOX="https://xiaoxiao-sync-default-rtdb.asia-southeast1.firebasedatabase.app/sync/FEEDBK01/sci.json";
+const INBOX="https://xiaoxiao-sync-default-rtdb.asia-southeast1.firebasedatabase.app/inbox/sci.json";
 const fkey=id=>id.replace(/[.#$/\[\]]/g,"_");
 function inboxSend(){const body={};let n=0;for(const id in st.r){const r=st.r[id];if(r[4])continue;body[fkey(id)]=r[3]||!r[0]?null:{id:id,why:r[0],note:r[1],at:r[2],q:(()=>{for(const u of U)for(const c of u.cards)if(c.id===id)return u.zh+" | "+cardText(c);return ""})()};n++}
   if(!n)return;fetch(INBOX,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;for(const id in st.r)st.r[id][4]=1;save()}).catch(()=>{})}
@@ -279,7 +279,7 @@ function openSheet(){
   $("sheet").classList.add("on");
 }
 function closeSheet(){$("sheet").classList.remove("on")}
-$("unitBtn").onclick=openSheet;$("repBtn").onclick=openRep;setTimeout(inboxSend,2000);$("closeRep").onclick=()=>{$("repSheet").style.display="none"};$("cloudBtn").onclick=()=>{Sync.paint();$("saveSheet").classList.add("on")};
+$("unitBtn").onclick=openSheet;$("repBtn").onclick=openRep;try{if(!localStorage.getItem("inbox2")){for(const id in st.r)st.r[id][4]=0;localStorage.setItem("inbox2","1")}}catch(e){}setTimeout(inboxSend,2000);$("closeRep").onclick=()=>{$("repSheet").style.display="none"};$("cloudBtn").onclick=()=>{Sync.paint();$("saveSheet").classList.add("on")};
 $("closeSave").onclick=()=>$("saveSheet").classList.remove("on");
 $("saveSheet").onclick=e=>{if(e.target.id==="saveSheet")$("saveSheet").classList.remove("on")};$("closeSheet").onclick=closeSheet;
 $("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
